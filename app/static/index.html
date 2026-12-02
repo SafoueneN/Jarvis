@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistant Groq</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">◆ Assistant</div>
+  <nav>
+    <button class="tab active" data-tab="chat">💬 Assistant</button>
+    <button class="tab" data-tab="reminders">⏰ Rappels</button>
+    <button class="tab" data-tab="summary">📝 Résumé</button>
+    <button class="tab" data-tab="emails">✉️ Emails</button>
+    <button class="tab" data-tab="organize">🗂️ Organisation</button>
+  </nav>
+  <div class="settings">
+    <label>Voix
+      <select id="voice-engine">
+        <option value="browser">Navigateur (FR)</option>
+        <option value="groq">Groq TTS (EN)</option>
+      </select>
+    </label>
+    <div id="health" class="muted small"></div>
+  </div>
+</aside>
+
+<main>
+  <!-- ASSISTANT -->
+  <section id="tab-chat" class="panel active">
+    <h1>Assistant</h1>
+    <p class="muted">Ex. « Rappelle-moi d'appeler Paul demain à 15h », « Quels emails sont urgents ? », « Prépare une réponse à Marie ».</p>
+    <div id="chat-log" class="chat-log"></div>
+    <div id="drafts"></div>
+    <form id="chat-form" class="row">
+      <button type="button" id="mic" class="icon" title="Dicter">🎤</button>
+      <input id="chat-input" placeholder="Demandez quelque chose…" autocomplete="off">
+      <button class="primary">Envoyer</button>
+    </form>
+  </section>
+
+  <!-- RAPPELS -->
+  <section id="tab-reminders" class="panel">
+    <h1>Rappels</h1>
+    <form id="reminder-nl" class="row">
+      <input id="reminder-text" placeholder="En langage naturel : « tous les lundis à 9h réunion d'équipe »">
+      <button class="primary">Créer</button>
+    </form>
+    <details>
+      <summary>Création manuelle</summary>
+      <form id="reminder-form" class="row wrap">
+        <input name="title" placeholder="Titre" required>
+        <input name="due_at" type="datetime-local" required>
+        <select name="recurrence">
+          <option value="none">Une fois</option><option value="daily">Chaque jour</option>
+          <option value="weekly">Chaque semaine</option><option value="monthly">Chaque mois</option>
+        </select>
+        <button>Ajouter</button>
+      </form>
+    </details>
+    <ul id="reminder-list" class="list"></ul>
+  </section>
+
+  <!-- RÉSUMÉ -->
+  <section id="tab-summary" class="panel">
+    <h1>Résumé</h1>
+    <textarea id="summary-input" rows="10" placeholder="Collez un texte, un article, un compte-rendu…"></textarea>
+    <div class="row wrap">
+      <select id="summary-style">
+        <option value="points">Points clés</option><option value="court">Court</option>
+        <option value="detaille">Détaillé</option><option value="actions">Actions à faire</option>
+      </select>
+      <button id="summary-btn" class="primary">Résumer</button>
+      <label class="file">🎧 Audio / réunion<input type="file" id="summary-audio" accept="audio/*,video/*" hidden></label>
+    </div>
+    <div id="summary-out" class="card hidden"></div>
+  </section>
+
+  <!-- EMAILS -->
+  <section id="tab-emails" class="panel">
+    <h1>Emails</h1>
+    <div class="row wrap">
+      <button id="email-sync" class="primary">Synchroniser & trier</button>
+      <select id="email-filter">
+        <option value="">Toutes catégories</option>
+        <option>urgent</option><option>travail</option><option>personnel</option><option>finance</option>
+        <option>rendez-vous</option><option>newsletter</option><option>promotion</option><option>autre</option>
+      </select>
+      <span id="email-status" class="muted small"></span>
+    </div>
+    <ul id="email-list" class="list"></ul>
+    <div id="email-detail" class="card hidden"></div>
+  </section>
+
+  <!-- ORGANISATION -->
+  <section id="tab-organize" class="panel">
+    <h1>Organisation</h1>
+    <div class="row wrap">
+      <button id="briefing-btn" class="primary">☀️ Briefing du jour</button>
+    </div>
+    <div id="briefing-out" class="card hidden"></div>
+    <h2>Brain dump</h2>
+    <textarea id="braindump" rows="4" placeholder="Videz votre tête : tout ce que vous avez à faire, en vrac…"></textarea>
+    <button id="braindump-btn">Transformer en tâches</button>
+    <h2>Tâches</h2>
+    <form id="task-form" class="row wrap">
+      <input name="title" placeholder="Nouvelle tâche" required>
+      <select name="priority"><option value="1">Haute</option><option value="2" selected>Normale</option><option value="3">Basse</option></select>
+      <input name="due_date" type="date">
+      <button>Ajouter</button>
+    </form>
+    <ul id="task-list" class="list"></ul>
+  </section>
+</main>
+
+<div id="toasts"></div>
+<script src="/app.js"></script>
+</body>
+</html>
